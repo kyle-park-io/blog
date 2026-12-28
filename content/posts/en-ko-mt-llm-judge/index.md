@@ -1,13 +1,11 @@
 ---
-title: '번역 엔진의 큰 차이는 LLM 판정으로 가렸지만, 검수할 번역은 고를 수 없었다'
+title: '번역 품질 평가, LLM에 맡길 수 있는 일과 없는 일'
 date: 2026-12-12
 summary: 'LLM 판정을 같은 날 세 번 실행하면 번역 엔진과 단계의 큰 차이를 가렸지만, 번역 한 편을 사람 검수에 보낼지는 정하지 못했습니다.'
 tags: [machine-translation, llm-evaluation, gemba-mqm, webtoon, mantle]
 lang: ko
 draft: true
 ---
-안녕하세요. <strong>Kyle</strong>입니다.
-
 2026년 12월 3일, 네이버웹툰의 모회사 웹툰 엔터테인먼트가 [캔버스(CANVAS)의 AI 번역 베타 프로그램을 7개 언어로 넓힌다고 발표했습니다](https://www.navercorp.com/media/pressReleasesDetail?seq=10034951). 캔버스는 이용자가 직접 작품을 올리는 글로벌 플랫폼입니다. 영어 작품을 다른 언어로 옮기는 프로그램을 들인 뒤, 비영어권 독자가 한 주에 평균 읽은 캔버스 에피소드 수는 도입 전보다 39.3% 늘었다고 합니다.
 
 AI에만 맡긴 것은 아닙니다. 만화 매체 K-Comics Beat는 사람 모더레이터 전담 팀이 [이 번역 프로그램을 뒷받침한다고 보도했습니다](https://kcomicsbeat.com/2026/03/26/webtoon-pushes-to-expand-indie-creators-reach-on-canvas-introduces-ai-powered-translation-program/).
