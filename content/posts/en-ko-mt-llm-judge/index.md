@@ -151,8 +151,6 @@ LLM 판정을 같은 날 세 번 실행하면 번역 엔진과 단계의 큰 차
 2. 판정을 API로 실행해 시스템 프롬프트와 모델 버전을 고정하고, 다른 회사의 평가자 모델로 같은 글을 다시 판정합니다. 다른 날 다시 세 번 판정해 2026-12-08의 범위가 유지되는지도 확인합니다.
 3. 검사 단계에서 이미지를 의심 페이지에만 줄 때의 탐지율과 비용을 측정합니다.
 
-글 첫머리의 웹툰 플랫폼 캔버스는 AI 번역 프로그램에 사람 모더레이터 팀을 함께 두었습니다. 운영 소셜 글과 웹코믹으로 시험한 결과로도 사람 검수를 판정으로 줄일 근거는 없었습니다. 판정은 같은 날 여러 번 실행해 엔진과 단계의 큰 차이를 가르고, 그림과 어긋난 대사를 먼저 보이는 데까지 쓸 수 있었습니다. 번역 한 편을 검수할지는 사람이 정해야 했습니다.
-
 실험 코드, 집계 결과, 데이터시트는 공개 리포지토리 [kyle-park-io/en-ko-mt-llm-judge](https://github.com/kyle-park-io/en-ko-mt-llm-judge)에 있고, 기술 보고서는 [PDF](https://github.com/kyle-park-io/en-ko-mt-llm-judge/blob/main/en-ko-mt-llm-judge-technical-report.ko.pdf)로 바로 열 수 있습니다. 열화 120페이지마다 영어판 그림, 대사와 엔진 번역, 판정 결과를 한 화면에 보이는 [결과 보기 페이지](https://kyle-park-io.github.io/en-ko-mt-llm-judge/)도 열어 두었습니다.
 
 ## 측정 기준과 출처
@@ -162,6 +160,5 @@ LLM 판정을 같은 날 세 번 실행하면 번역 엔진과 단계의 큰 차
 - 비용: 구독의 `claude -p`로 실행해 실제 API 요금은 들지 않았고, 글의 비용은 CLI가 알려 준 API 환산 값입니다.
 - 한계: 평가자 모델이 번역 모델과 같은 회사의 모델이라 판정이 Claude 번역에 후할 수 있고, 다른 회사의 평가자 모델로는 다시 판정하지 않았습니다. 사람 평가는 직접 매긴 60건이고 평가자 간 일치는 측정하지 않았으며, 사람이 불합격으로 본 운영 초안은 1건입니다. 열화 번역이 영어 대사만 읽으면 맞고 그림과는 어긋나는지는 확인 모델(4비트 Qwen3-VL-4B)로 점검했고, 형식에 맞는 답을 낸 113건 가운데 두 조건을 모두 갖췄다고 확인 모델이 답한 열화는 0건이었습니다. 확인 모델의 답은 사람이 확인하지 않아, 확인 모델이 그림과의 어긋남을 알아보지 못한 것인지 열화가 실제로 그림과 어긋나지 않은 것인지 가리지 못했습니다. 엔진과 단계의 차이는 2026-12-08 하루의 범위입니다.
 - 데이터: 운영 소셜 글 133건을 고른 차례는 보고서 3.1절에 있습니다. 검수 결정 84건 가운데 41건은 133건 안에서 검수 기록이 있는 글이고, 나머지 43건은 처음 분석의 코드가 첫 초안에서 공백만 바뀐 글로 잘못 분류해 133건에서 빠진, 검수자가 첫 초안을 그대로 승인한 글입니다.
-- 리포지토리 파일: 파일 이름과 구성(데이터시트, 보고서 PDF)은 공개 리포지토리 README를 따랐습니다.
 - 공개 범위: 운영 소셜 글의 원문과 글별 채점은 공개하지 않아, 운영 소셜 글 연구는 공개 리포지토리만으로 다시 실행되지 않습니다. 웹코믹 연구의 표는 리포지토리의 결과 CSV에서 모델 호출 없이 다시 계산할 수 있습니다.
 - 출처: 박정호(Kyle), [운영 소셜 글과 웹코믹 페이지의 영한 기계 번역 평가](https://github.com/kyle-park-io/en-ko-mt-llm-judge/blob/main/en-ko-mt-llm-judge-technical-report.ko.pdf)(기술 보고서 v1.6). Kocmi와 Federmann, [GEMBA-MQM](https://arxiv.org/abs/2310.13988)(WMT 2023). Kimura와 Suzuki, [Text-Only vs. Image-Aware VLM Judges for Manga Translation Evaluation](https://aclanthology.org/2026.wmt-main.20/)(WMT 2026). Feng 외, [TEaR](https://arxiv.org/abs/2402.16379). 네이버, [웹툰 엔터테인먼트, ‘캔버스’ 작가 작품 7개 언어로 번역 지원](https://www.navercorp.com/media/pressReleasesDetail?seq=10034951)(2026-12-03). K-Comics Beat, [WEBTOON pushes to expand indie creators' reach on CANVAS](https://kcomicsbeat.com/2026/03/26/webtoon-pushes-to-expand-indie-creators-reach-on-canvas-introduces-ai-powered-translation-program/)(2026-03-26). David Revoy, [Pepper&Carrot](https://www.peppercarrot.com/)(CC BY 4.0).
