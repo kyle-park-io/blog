@@ -2,6 +2,7 @@
 title: 'Engineering WebSocket Stream Analysis for Polymarket 15m Markets'
 date: 2026-01-19
 summary: 'This article demonstrates how to analyze real-time WebSocket stream data from Polymarket''s 15-minute markets over a ~23-hour observation period.'
+category: quant
 tags: [polymarket, websocket, data-analysis, prediction-markets]
 lang: en
 cover: ./cover.jpg

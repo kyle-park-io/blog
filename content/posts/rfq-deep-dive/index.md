@@ -2,6 +2,7 @@
 title: 'RFQ 제대로 뜯어보기'
 date: 2026-08-10
 summary: '지난 7월 Mantle KR X 온라인 스트리밍에서 RFQ를 다뤘습니다. 리서칭 과정이 생각보다 재미있었고 그 내용을 X 아티클로 가볍게 정리했습니다.'
+category: blockchain
 tags: [rfq, defi, mantle, market-microstructure]
 lang: ko
 cover: ./cover.jpg

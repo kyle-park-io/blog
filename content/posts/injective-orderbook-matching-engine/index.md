@@ -2,6 +2,7 @@
 title: 'Deep Dive: Injective''s On-Chain Orderbook Matching Engine'
 date: 2026-02-11
 summary: 'How Injective matches thousands of trades per block fully on-chain, walked through against the actual code: the orderbook, the matching engine, and what spot and derivatives markets each do differently.'
+category: blockchain
 tags: [injective, orderbook, matching-engine, cosmos]
 lang: en
 cover: ./cover.jpg

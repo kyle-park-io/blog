@@ -15,13 +15,15 @@ import { join } from 'node:path';
 type FieldValue = string | string[];
 type Fields = Record<string, FieldValue>;
 
-const REQUIRED = ['title', 'date', 'summary', 'tags'] as const;
+const REQUIRED = ['title', 'date', 'summary', 'category', 'tags'] as const;
 const OPTIONAL = ['updated', 'cover', 'draft', 'lang', 'archived', 'supersededBy'] as const;
 const KNOWN: ReadonlySet<string> = new Set<string>([...REQUIRED, ...OPTIONAL]);
 // Array-typed fields that may be written as an empty YAML block sequence
 // (a bare `key:` line followed by no `- item` lines), which we treat as `[]`.
 const ARRAY_FIELDS: ReadonlySet<string> = new Set(['tags']);
 const ISO_DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
+// The filters over the list, in kyle-server's packages/blog-site/src/lib/categories.ts.
+const CATEGORIES = ['ai', 'blockchain', 'quant', 'dev'];
 const KEBAB = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 // Directory names the site already uses under /blog (jungho.dev/blog/en is
 // the English list, /blog/tags/<tag> a tag page, /blog/archive/<slug> an
@@ -202,6 +204,15 @@ export function validatePosts(root: string): string[] {
       }
     }
 
+    const category = fields.category;
+    if (
+      category !== undefined &&
+      category !== '' &&
+      (typeof category !== 'string' || !CATEGORIES.includes(category))
+    ) {
+      at(`category must be one of ${CATEGORIES.join(', ')}, got "${String(category)}"`);
+    }
+
     const lang = fields.lang;
     if (lang !== undefined && (typeof lang !== 'string' || !['ko', 'en'].includes(lang))) {
       at(`lang must be ko or en, got "${String(lang)}"`);
@@ -243,6 +254,8 @@ export function validatePosts(root: string): string[] {
       const rel = String(cover).replace(/^\.\//, '');
       if (!existsSync(join(root, slug, rel)))
         at(`cover file not found: ${String(cover)}`);
+    } else if (archived !== 'true' && draft !== 'true') {
+      at('missing cover: the list shows it beside the title');
     }
 
     // Strip fenced code blocks before checking for a stray h1 - a shell
