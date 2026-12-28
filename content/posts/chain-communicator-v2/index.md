@@ -2,6 +2,7 @@
 title: 'Chain Communicator v2'
 date: 2026-11-03
 summary: '2024년에 직접 구현한 트랜잭션 전송 저장소를 기준으로, 2026년 백엔드가 Bitcoin, Ethereum, XRP Ledger, Solana, TRON, Sui, Cosmos와 통신하는 방식과 2025년과 2026년에 바뀐 점을 정리합니다.'
+category: blockchain
 tags: [blockchain, architecture, rpc, bitcoin, ethereum, solana, tron, sui, cosmos, xrpl]
 lang: ko
 cover: ./cover.png

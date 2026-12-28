@@ -2,6 +2,7 @@
 title: 'RWA, 본격 가동: 맨틀의 2026년 상반기'
 date: 2026-07-28
 summary: '많은 것이 동시에 맞물려야 했고, 상반기에 실제로 그렇게 됐습니다.'
+category: blockchain
 tags: [mantle, rwa, defi, tokenization]
 lang: ko
 cover: ./cover.jpg

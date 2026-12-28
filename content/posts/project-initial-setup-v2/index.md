@@ -2,6 +2,7 @@
 title: 프로젝트 초기 개발 환경 설정 권장 사례 v2
 date: 2026-11-03
 summary: 2024년 글의 EditorConfig, Prettier, ESLint, commitlint, husky 구성을 코딩 에이전트가 코드를 쓰는 2026년 기준으로 다시 비교하고, AGENTS.md와 에이전트 훅을 더한 새 레포 체크리스트로 정리했습니다.
+category: dev
 tags: [dev-tools, conventions, ai-agents, onboarding]
 lang: ko
 cover: ./cover.png

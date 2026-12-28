@@ -27,8 +27,9 @@ Images live next to the post and are referenced relatively:
 | `date`    | yes      | `YYYY-MM-DD`, written by hand. Editing a post never reorders the list              |
 | `updated` | no       | `YYYY-MM-DD`. Shown as "수정: …"; does not affect ordering                         |
 | `summary` | yes      | One sentence. Used on the list page, in `<meta description>`, and in link previews |
-| `tags`    | yes      | Lowercase kebab-case array. `[]` is allowed                                        |
-| `cover`   | no       | `./cover.webp`. The file must exist                                                |
+| `category` | yes     | One of `ai`, `blockchain`, `quant`, `dev`. The filter over the list. A new value also needs `packages/blog-site/src/lib/categories.ts` in kyle-server |
+| `tags`    | yes      | Lowercase kebab-case array. `[]` is allowed. Specific names a reader would search for; the list shows them only when a search finds them |
+| `cover`   | yes, except in a draft or an archived post | `./cover.webp`. The file must exist. 1200x630, the size link previews use. The list shows it 240px wide, so keep its words few and large |
 | `draft`   | no       | `true` hides it from the published site                                            |
 | `lang`    | no       | `ko` (default) or `en`. Decides the list: `ko` posts are at `/blog`, `en` posts at `/blog/en` |
 | `archived` | no      | `true` takes the post off the list, tags, RSS and sitemap and serves it at `/blog/archive/<slug>` |
@@ -40,7 +41,9 @@ Example:
     title: 이더리움 이벤트 객체
     date: 2023-12-01
     summary: ethers.js 이벤트 페이로드 구조를 해부합니다.
+    category: blockchain
     tags: [ethereum, ethers]
+    cover: ./cover.webp
     lang: ko
     ---
 
@@ -62,7 +65,7 @@ post with its own slug, for example `chain-communicator-v2`.
 ## Publishing
 
 `git commit` runs `yarn run validate`, which fails on a bad slug, a missing
-key, a malformed date, an uppercase tag, a missing cover file, or an `# ` in
+key, a malformed date, an uppercase tag, a missing category or cover, or an `# ` in
 the body. After `git push`, the site's cron picks the change up within ten
 minutes, rebuilds, and swaps the output in. No deploy is needed.
 

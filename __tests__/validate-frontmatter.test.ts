@@ -13,6 +13,7 @@ const withPosts = <T,>(
   for (const [slug, body] of Object.entries(posts)) {
     mkdirSync(join(root, slug), { recursive: true });
     writeFileSync(join(root, slug, 'index.md'), body);
+    writeFileSync(join(root, slug, 'cover.png'), '');
   }
   try {
     return run(root);
@@ -25,7 +26,9 @@ const valid = `---
 title: 제목
 date: 2024-09-05
 summary: 요약
+category: dev
 tags: [ethereum, dev-tools]
+cover: ./cover.png
 lang: ko
 ---
 
@@ -63,7 +66,7 @@ test('an uppercase tag is reported', () => {
 });
 
 test('a cover pointing at a missing file is reported', () => {
-  const bad = valid.replace('lang: ko', 'lang: ko\ncover: ./nope.webp');
+  const bad = valid.replace('./cover.png', './nope.webp');
   withPosts({ 'bad-cover': bad }, (root) => {
     assert.match(validatePosts(root)[0], /nope\.webp/);
   });
@@ -187,6 +190,7 @@ const archivedPost = (extra: string) => `---
 title: 보관한 글
 date: 2023-12-01
 summary: 요약
+category: blockchain
 tags: [ethereum]
 archived: true
 ${extra}---
@@ -241,4 +245,34 @@ test('a slug that only starts with a reserved word is fine', () => {
   withPosts({ 'en-route': valid, 'tags-explained': valid }, (root) => {
     assert.deepEqual(validatePosts(root), []);
   });
+});
+
+// The list shows a category to filter by and a cover beside each title.
+
+test('a post without a category is reported', () => {
+  withPosts({ 'no-category': valid.replace('category: dev\n', '') }, (root) => {
+    assert.match(validatePosts(root)[0], /missing required key: category/);
+  });
+});
+
+test('a category the list does not have is reported', () => {
+  withPosts({ 'odd-category': valid.replace('category: dev', 'category: web3') }, (root) => {
+    assert.match(validatePosts(root)[0], /category must be one of ai, blockchain, quant, dev/);
+  });
+});
+
+test('a listed post without a cover is reported, an archived one or a draft is not', () => {
+  const bare = valid.replace('cover: ./cover.png\n', '');
+  withPosts({ 'no-cover': bare }, (root) => {
+    assert.match(validatePosts(root)[0], /missing cover/);
+  });
+  withPosts(
+    {
+      'old-post': archivedPost(''),
+      'draft-post': bare.replace('lang: ko', 'lang: ko\ndraft: true'),
+    },
+    (root) => {
+      assert.deepEqual(validatePosts(root), []);
+    },
+  );
 });
