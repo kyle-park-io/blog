@@ -165,9 +165,3 @@ LLM 판정을 같은 날 세 번 실행하면 번역 엔진과 단계의 큰 차
 - 리포지토리 파일: 파일 이름과 구성(데이터시트, 보고서 PDF)은 공개 리포지토리 README를 따랐습니다.
 - 공개 범위: 운영 소셜 글의 원문과 글별 채점은 공개하지 않아, 운영 소셜 글 연구는 공개 리포지토리만으로 다시 실행되지 않습니다. 웹코믹 연구의 표는 리포지토리의 결과 CSV에서 모델 호출 없이 다시 계산할 수 있습니다.
 - 출처: 박정호(Kyle), [운영 소셜 글과 웹코믹 페이지의 영한 기계 번역 평가](https://github.com/kyle-park-io/en-ko-mt-llm-judge/blob/main/en-ko-mt-llm-judge-technical-report.ko.pdf)(기술 보고서 v1.6). Kocmi와 Federmann, [GEMBA-MQM](https://arxiv.org/abs/2310.13988)(WMT 2023). Kimura와 Suzuki, [Text-Only vs. Image-Aware VLM Judges for Manga Translation Evaluation](https://aclanthology.org/2026.wmt-main.20/)(WMT 2026). Feng 외, [TEaR](https://arxiv.org/abs/2402.16379). 네이버, [웹툰 엔터테인먼트, ‘캔버스’ 작가 작품 7개 언어로 번역 지원](https://www.navercorp.com/media/pressReleasesDetail?seq=10034951)(2026-12-03). K-Comics Beat, [WEBTOON pushes to expand indie creators' reach on CANVAS](https://kcomicsbeat.com/2026/03/26/webtoon-pushes-to-expand-indie-creators-reach-on-canvas-introduces-ai-powered-translation-program/)(2026-03-26). David Revoy, [Pepper&Carrot](https://www.peppercarrot.com/)(CC BY 4.0).
-
----
-
-판정을 다른 곳에 붙여 보셨거나 궁금한 점이 있으시면 편하게 댓글 남겨주세요.
-
-Kyle
